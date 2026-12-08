@@ -1,4 +1,4 @@
-# iSEEtree
+# iSEEtree: iSEE extension for the TreeSummarizedExperiment data container <img src="https://raw.githubusercontent.com/microbiome/mia/devel/man/figures/mia_logo.png" align="right" width="120" />
 
 [![issues](https://img.shields.io/github/issues/microbiome/iSEEtree)](https://github.com/microbiome/iSEEtree/issues)
 [![pulls](https://img.shields.io/github/issues-pr/microbiome/iSEEtree)](https://github.com/microbiome/iSEEtree/pulls)
@@ -8,7 +8,8 @@
 
 The goal of iSEEtree is to provide panel designs to explore hierarchical data
 stored in TreeSummarizedExperiment objects. This enables the interactive
-visualisation of microbiome data, cell lines and more.
+visualisation of hierarchically organised assays such as microbiome data and
+cell lines.
 
 ## Installation instructions
 
@@ -29,7 +30,7 @@ if (!requireNamespace("BiocManager", quietly = TRUE))
     install.packages("BiocManager")
 
 # The following initializes usage of Bioc devel
-BiocManager::install(version='devel')
+BiocManager::install(version = "devel"")
 
 BiocManager::install("iSEEtree")
 ```
@@ -54,9 +55,7 @@ tse <- transformAssay(tse, method = "relabundance")
 tse <- runMDS(tse, assay.type = "relabundance")
 
 # Launch iSEE
-if (interactive()) {
-  iSEE(tse)
-}
+iSEE(tse)
 ```
 
 ## Code of Conduct
